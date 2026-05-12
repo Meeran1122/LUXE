@@ -5,6 +5,12 @@ on:
   push:
     branches: ["main"] # Runs every time you push to the main branch
 
+# Add these permissions so GitHub can exchange ID tokens
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
 # 2. What should it do?
 jobs:
   build-and-deploy:

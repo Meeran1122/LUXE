@@ -1,23 +1,21 @@
 name: Deploy to GitHub Pages
 
-# 1. When should this run?
 on:
   push:
-    branches: ["main"] # Runs every time you push to the main branch
+    branches: ["main"]
 
-# Add these permissions so GitHub can exchange ID tokens
+# This section acts as the "Environmental Permission" for the GITHUB_TOKEN
 permissions:
   contents: read
   pages: write
   id-token: write
 
-# 2. What should it do?
 jobs:
   build-and-deploy:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout Code
-        uses: actions/checkout@v4 # Gets your code from the repo
+        uses: actions/checkout@v4
 
       - name: Setup Pages
         uses: actions/configure-pages@v4
@@ -25,7 +23,7 @@ jobs:
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: '.' # Uploads everything in the main folder (index.html, css, etc.)
+          path: '.' # This deploys your LUXE folder (index.html and css folder)
 
       - name: Deploy to GitHub Pages
         id: deployment
